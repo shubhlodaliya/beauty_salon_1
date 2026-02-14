@@ -50,9 +50,13 @@ class _HomeState extends State<Home> {
           );
         }
 
-        return ListView(
-          children: [
-            const SizedBox(height: 12),
+        return RefreshIndicator(
+          onRefresh: () async {
+            context.read<HomeCubit>().load();
+          },
+          child: ListView(
+            children: [
+              const SizedBox(height: 12),
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -94,7 +98,8 @@ class _HomeState extends State<Home> {
               ...state.schedules.map((e) => ScheduleCard(item: e)),
 
             const SizedBox(height: 100),
-          ],
+            ],
+          ),
         );
       },
     );

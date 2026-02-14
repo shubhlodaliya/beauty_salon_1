@@ -14,4 +14,5 @@ class ApiEndPoints {
   static const String appointment = '$baseUrl/appointment';
   static final String appointments = '$baseUrl/appointments/';
   static String appointmentById(int id) => '$baseUrl/appointments/$id';
+  static const String createpayment = '$baseUrl/payments/';
 }

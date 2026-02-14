@@ -17,6 +17,9 @@ import 'package:bs/Feature/home/cubit/home_cubit.dart';
 import 'package:bs/Feature/home/repo/home_repo.dart';
 import 'package:bs/Feature/home/service/home_service.dart';
 
+import 'package:bs/Feature/Booking/cubit/payment_cubit.dart';
+import 'package:bs/Feature/Booking/repo/payment_repo.dart';
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -38,6 +41,10 @@ class MyApp extends StatelessWidget {
         ),
 
         BlocProvider(create: (_) => HomeCubit(HomeRepo())),
+
+        BlocProvider(
+          create: (_) => PaymentCubit(paymentRepo: PaymentRepo()),
+        ),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,

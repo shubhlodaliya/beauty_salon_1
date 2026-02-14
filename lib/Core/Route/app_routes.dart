@@ -20,6 +20,8 @@ import '../../Feature/profile/view/screens/profile_screen.dart';
 // APPOINTMENTS
 import '../../Feature/Booking/view/screens/create_appointment_screen.dart';
 import '../../Feature/Booking/models/calendar_schedule_model.dart';
+import '../../Feature/Booking/view/screens/payment_screen.dart';
+import '../../Feature/home/models/home_schedule_model.dart';
 
 class AppRoutes {
   static final GoRouter router = GoRouter(
@@ -102,6 +104,16 @@ class AppRoutes {
               final CalendarScheduleModel item =
                   state.extra as CalendarScheduleModel;
               return CreateAppointmentScreen(appointment: item);
+            },
+          ),
+
+          // PAYMENT
+          GoRoute(
+            path: Routes.payment,
+            builder: (_, state) {
+              final HomeScheduleModel appointment =
+                  state.extra as HomeScheduleModel;
+              return PaymentScreen(appointment: appointment);
             },
           ),
         ],

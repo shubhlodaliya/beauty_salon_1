@@ -14,4 +14,5 @@ class Routes {
   // APPOINTMENT
   static const createAppointment = '/create-appointment';
   static const updateAppointment = 'update-appointment';
+  static const payment = '/payment';
 }
